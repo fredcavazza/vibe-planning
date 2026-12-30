@@ -2,6 +2,12 @@
 
 Synthèse des évolutions fonctionnelles du plugin Vibe Planning.
 
+## 0.1.2 — 30 décembre 2026
+
+- Déclenchement précisé pour les sept compétences restantes : les 14 compétences excluent désormais explicitement Vibe marketing.
+- Entrée directe à une étape clarifiée : état « Sautée » ajouté dans `projet.md`, avec accord daté de l’utilisateur et mention de la pièce équivalente utilisée.
+- Script de vérification étendu à ces deux points.
+
 ## 0.1.1 — 30 décembre 2026
 
 - Entrées complétées aux étapes 6, 8, 9 et 10, afin que chaque étape lise les livrables dont elle dépend.

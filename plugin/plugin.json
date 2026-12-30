@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vibe-planning",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Harnais méthodologique allégé : 10 compétences de planning stratégique et 4 compétences de support, du signal faible à la Big Idea.",
   "author": {
     "name": "Frédéric CAVAZZA"

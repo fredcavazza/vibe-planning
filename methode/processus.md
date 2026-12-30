@@ -105,7 +105,7 @@ Traduire le brief créatif en une idée créative centrale (*Big Idea*) et la d�
 
 ## Adapter le parcours et valider les résultats
 
-Le parcours s’adapte au projet. Pour entrer directement à une étape, vérifier que le cadrage est à jour et que les entrées requises sont disponibles et valides.
+Le parcours s’adapte au projet. Pour entrer directement à une étape, vérifier que le cadrage est validé et que les entrées requises, ou des pièces équivalentes, sont disponibles. Avec l’accord de l’utilisateur, les étapes non réalisées passent à l’état « Sautée », avec mention de la pièce équivalente utilisée.
 
 Chaque étape suit le même cadre d’exécution : vérification des entrées, réalisation des traitements, contrôle des critères de réussite, validation humaine puis transmission du livrable validé à l’étape suivante. En cas de données manquantes, de contradiction ou de blocage, suspendre uniquement la partie concernée, signaler l’écart et demander l’arbitrage de l’utilisateur.
 
@@ -113,7 +113,7 @@ Au début d’une étape, consulter `projet.md` et les seuls livrables antérieu
 
 ## Suivi et clôture
 
-Pour rester simple, le pilotage repose sur un unique fichier de suivi (`projet.md`) qui consigne le cadrage, les décisions, les versions, les réserves et le statut de validation de chaque étape. Cinq états sont utilisés : « À faire », « En cours », « À valider », « Validé » et « À réexaminer ». La méthode n’impose ni registre d’incertitudes séparé, ni journal de retour d’expérience, ni synthèses bureautiques cumulatives entre étapes.
+Pour rester simple, le pilotage repose sur un unique fichier de suivi (`projet.md`) qui consigne le cadrage, les décisions, les versions, les réserves et le statut de validation de chaque étape. Six états sont utilisés : « À faire », « En cours », « À valider », « Validé », « À réexaminer » et « Sautée ». Seuls « Validé » et « Sautée » autorisent l’étape suivante. La méthode n’impose ni registre d’incertitudes séparé, ni journal de retour d’expérience, ni synthèses bureautiques cumulatives entre étapes.
 
 Si la conversation s’allonge — par exemple après la sélection de l’opportunité à l’étape 6 —, proposer de poursuivre dans une nouvelle conversation avec un texte prêt à copier-coller indiquant le chemin de `projet.md`, la dernière étape validée, l’étape suivante, les livrables utiles et les points ouverts.
 

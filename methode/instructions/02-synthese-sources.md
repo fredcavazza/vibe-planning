@@ -1,6 +1,6 @@
 ---
 name: synthese-sources
-description: "Vibe Planning, étape 2 : synthétiser les sources selon la synthèse pyramidale. Hors conception du plugin."
+description: "Vibe Planning, étape 2 : synthétiser les sources selon la synthèse pyramidale. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
 ---
 
 # Étape 2 : synthétiser

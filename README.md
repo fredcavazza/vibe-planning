@@ -1,6 +1,6 @@
 # Vibe Planning
 
-Harnais méthodologique allégé et plugin d’assistance au planning stratégique par l’IA générative : passer plus rapidement d’un signal faible ou d’une opportunité de marché à une *Big Idea* et trois accroches publicitaires, en **10 étapes séquentielles**.
+Harnais méthodologique de planning stratégique reposant sur l’IA générative : un plugin pour passer plus rapidement d’un signal faible ou d’une opportunité de marché à une *Big Idea* en **10 étapes séquentielles**.
 
 ## Organisation
 

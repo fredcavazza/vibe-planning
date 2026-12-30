@@ -16,6 +16,7 @@ CONTRACT = [
     "Arrêts et validation",
     "Transmission",
 ]
+STATES = ["À faire", "En cours", "À valider", "Validé", "À réexaminer", "Sautée"]
 
 
 def plugin_files(root: Path) -> list[Path]:
@@ -130,6 +131,7 @@ def validate(root: Path) -> tuple[str, list[str]]:
         check(set(meta) == {"name", "description"}, f"Champs YAML exacts : {skill_file.parent.name}")
         check(meta["name"] == skill_file.parent.name, f"Nom cohérent avec dossier : {meta['name']}")
         check(isinstance(meta["description"], str) and bool(meta["description"].strip()), f"Description renseignée : {meta['name']}")
+        check("Vibe Planning" in meta["description"] and "exclure Vibe marketing" in meta["description"], f"Déclenchement distinct de Vibe marketing : {meta['name']}")
         names.append(meta["name"])
     check(len(names) == len(set(names)), "Unicité des noms de compétences")
 
@@ -159,6 +161,10 @@ def validate(root: Path) -> tuple[str, list[str]]:
         check(f"Sortie principale : `{r['livrable']}`" in stext, f"Sortie principale cohérente : étape {r['etape']}")
         check(f"../../{r['gabarit']}" in stext, f"Lien gabarit : étape {r['etape']}")
         check("**Validation humaine.** " in stext, f"Validation humaine : étape {r['etape']}")
+
+    for doc_name in ["references/execution.md", "skills/suivi/SKILL.md", "templates/projet.md"]:
+        text = (root / doc_name).read_text(encoding="utf-8")
+        check(all(state in text for state in STATES), f"États d’avancement complets : {doc_name}")
 
     catalogue = (root / "references/catalogue.md").read_text(encoding="utf-8")
     for name in names:

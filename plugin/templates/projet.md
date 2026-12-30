@@ -17,7 +17,7 @@
 
 ## Avancement des étapes
 
-États possibles : À faire, En cours, À valider, Validé, À réexaminer. Seul « Validé » autorise l’étape suivante.
+États possibles : À faire, En cours, À valider, Validé, À réexaminer, Sautée. Seuls « Validé » et « Sautée » (entrée directe acceptée ; indiquer la pièce équivalente en réserve) autorisent l’étape suivante.
 
 | Étape | Livrable | Version | État | Validation humaine et date | Réserves / points clés |
 | --- | --- | --- | --- | --- | --- |

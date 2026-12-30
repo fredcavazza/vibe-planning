@@ -1,16 +1,16 @@
 # Vibe Planning
 
-**Passez plus rapidement d’un signal faible ou d’une opportunité de marché à une *Big Idea* et trois accroches publicitaires, avec l’IA pour analyser et vous pour décider.**
+**Passez plus rapidement d’un signal faible ou d’une opportunité de marché à une *Big Idea*, avec l’IA pour analyser, et vous pour décider.**
 
-Vibe Planning est un harnais méthodologique allégé, inspiré du *Vibe Coding* et du planning stratégique. Après un cadrage initial (étape 0), le parcours s’enchaîne en **10 étapes séquentielles**. Chaque étape produit un livrable court et sourcé à valider avant de passer à la suivante.
+Vibe Planning est un harnais méthodologique inspiré du *Vibe Coding* et du planning stratégique. Après un cadrage initial (étape 0), le parcours s’enchaîne en **10 étapes séquentielles**. Chaque étape produit un livrable court et sourcé à valider avant de passer à la suivante.
 
 ## Installation
 
 - **Claude Code** (version 2.1.275 ou ultérieure) : saisir `/plugin install vibe-planning --marketplace fredcavazza/vibe-planning`. Un accès au dépôt GitHub est nécessaire tant qu’il est privé.
-- **Application Claude** : importer l’archive `vibe-planning-0.1.1.zip` depuis la gestion des plugins, si votre offre et votre organisation l’autorisent.
+- **Application Claude** : importer l’archive `vibe-planning-0.1.2.zip` depuis la gestion des plugins, si votre offre et votre organisation l’autorisent.
 - **ChatGPT** : le manifeste `plugin.json` suit le format Agent Plugins ; l’installation dépend des options ouvertes sur votre compte.
 
-Pour vérifier l’installation, demander : « Explique-moi la méthode Vibe Planning et ses limites. » Si le plugin Vibe marketing est aussi actif, citer « Vibe Planning » dans vos demandes, car certaines compétences portent le même nom.
+Pour vérifier l’installation, demander : « Explique-moi la méthode Vibe Planning et ses limites. » Si le plugin Vibe marketing est aussi actif, citer « Vibe Planning » dans vos demandes, car certaines compétences portent le même nom ou traitent un sujet proche.
 
 ## Pour commencer
 
@@ -57,7 +57,7 @@ Les scénarios, opportunités, *jobs*, cibles et insights produits restent des h
 - [Règles communes d’exécution](references/execution.md)
 - [Historique des versions](CHANGELOG.md)
 
-Version : **0.1.1**  
+Version : **0.1.2**  
 Site web : [vibe-planning.fr](https://vibe-planning.fr/)  
 Auteur : [Frédéric CAVAZZA](https://fredcavazza.net/)  
 Licence : [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)

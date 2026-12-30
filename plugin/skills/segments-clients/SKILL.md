@@ -1,6 +1,6 @@
 ---
 name: segments-clients
-description: "Vibe Planning, étape 8 : segmenter et hiérarchiser les publics (MASDA, puis potentiel × activabilité). Hors conception du plugin."
+description: "Vibe Planning, étape 8 : segmenter et hiérarchiser les publics (MASDA, puis potentiel × activabilité). Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
 ---
 
 # Étape 8 : segmenter et hiérarchiser
