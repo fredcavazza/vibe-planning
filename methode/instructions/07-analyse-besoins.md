@@ -1,6 +1,6 @@
 ---
 name: analyse-besoins
-description: "Vibe Planning, étape 7 : formaliser les besoins selon Jobs to be done (JTBD). Hors conception du plugin."
+description: "Vibe Planning, étape 7 : formaliser les besoins selon Jobs to be done (JTBD). Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
 ---
 
 # Étape 7 : formaliser les besoins

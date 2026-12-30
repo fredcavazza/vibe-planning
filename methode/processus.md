@@ -29,7 +29,7 @@ Créer ou reprendre le dossier du projet (`projet.md`, `documents/`, `livrables/
 
 ## Étape 1 — Collecter et qualifier les sources
 
-Recenser les sources pertinentes sur le sujet et les évaluer à l’aide de la grille CRAAPO.
+Recenser les sources pertinentes sur le sujet et les évaluer à l’aide de la grille CRAAPO. Sans accès à la recherche web, s’appuyer sur les documents fournis par l’utilisateur et déclarer la couverture partielle.
 
 Cette étape constitue un inventaire qualifié et annoté des sources utiles, sans encore rédiger de synthèse ni analyser le marché.
 
@@ -113,7 +113,7 @@ Au début d’une étape, consulter `projet.md` et les seuls livrables antérieu
 
 ## Suivi et clôture
 
-Pour rester simple, le pilotage repose sur un unique fichier de suivi (`projet.md`) qui consigne le cadrage, les décisions, les versions, les réserves et le statut de validation de chaque étape. La méthode n’impose ni registre d’incertitudes séparé, ni journal de retour d’expérience, ni synthèses bureautiques cumulatives entre étapes.
+Pour rester simple, le pilotage repose sur un unique fichier de suivi (`projet.md`) qui consigne le cadrage, les décisions, les versions, les réserves et le statut de validation de chaque étape. Cinq états sont utilisés : « À faire », « En cours », « À valider », « Validé » et « À réexaminer ». La méthode n’impose ni registre d’incertitudes séparé, ni journal de retour d’expérience, ni synthèses bureautiques cumulatives entre étapes.
 
 Si la conversation s’allonge — par exemple après la sélection de l’opportunité à l’étape 6 —, proposer de poursuivre dans une nouvelle conversation avec un texte prêt à copier-coller indiquant le chemin de `projet.md`, la dernière étape validée, l’étape suivante, les livrables utiles et les points ouverts.
 

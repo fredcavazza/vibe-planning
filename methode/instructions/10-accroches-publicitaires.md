@@ -8,7 +8,8 @@ description: "Vibe Planning, étape 10 : définir une Big Idea et trois accroche
 ## Entrées et vérifications
 
 - `projet.md` ;
-- Brief créatif d’une page validé (`livrables/09-insight-marche.md`).
+- Brief créatif d’une page validé (`livrables/09-insight-marche.md`) ;
+- Conditions d’abandon et vérifications rapides (`livrables/06-opportunite-validee.md`), pour la clôture.
 
 Vérifier que le brief créatif (insight, bénéfice clé, preuves et contraintes) est validé.
 

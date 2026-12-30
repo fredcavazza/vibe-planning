@@ -9,6 +9,7 @@ description: "Vibe Planning, étape 6 : sélectionner et éprouver une opportuni
 
 - `projet.md` ;
 - Liste des opportunités validée (`livrables/05-liste-opportunites.md`) ;
+- Analyse du marché validée (`livrables/03-analyse-marche.md`), pour étayer l’attractivité ;
 - Contraintes du projet.
 
 Vérifier que la liste des opportunités de l’étape 5 est validée.

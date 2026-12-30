@@ -5,7 +5,6 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 import zipfile
 
@@ -25,7 +24,6 @@ def plugin_files(root: Path) -> list[Path]:
         for name in [
             "plugin.json",
             ".claude-plugin/plugin.json",
-            ".claude-plugin/icon.png",
             "README.md",
             "CHANGELOG.md",
             "LICENSE",
@@ -33,25 +31,46 @@ def plugin_files(root: Path) -> list[Path]:
     ]
     nested = [
         f
-        for d in ["skills", "references", "templates"]
+        for d in ["assets", "skills", "references", "templates"]
         for f in (root / d).rglob("*")
         if f.is_file() and f.name != ".DS_Store"
     ]
     return sorted(base + nested)
 
 
-def parse_yaml_frontmatter(raw: str, label: str) -> dict:
-    proc = subprocess.run(
-        ["ruby", "-rjson", "-ryaml", "-e", "puts JSON.generate(YAML.safe_load(STDIN.read))"],
-        input=raw,
-        text=True,
-        capture_output=True,
-        check=True,
-    )
-    meta = json.loads(proc.stdout)
-    if not isinstance(meta, dict):
-        raise ValueError(f"Frontmatter invalide : {label}")
+def parse_frontmatter(raw: str, label: str) -> dict:
+    """Lit un en-tête limité à des paires « clé: valeur » sur une ligne (sans dépendance YAML)."""
+    meta: dict[str, str] = {}
+    for line in raw.strip().splitlines():
+        match = re.fullmatch(r"([a-z][a-z-]*): (.+)", line)
+        if not match or match[1] in meta:
+            raise ValueError(f"Frontmatter invalide : {label} ({line!r})")
+        value = match[2].strip()
+        if value.startswith('"'):
+            try:
+                value = json.loads(value)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Guillemets invalides : {label}") from exc
+        elif ": " in value or " #" in value or value[0] in "'[]{}&*!|>%@`,?-#":
+            raise ValueError(f"Valeur à placer entre guillemets doubles : {label} ({match[1]})")
+        meta[match[1]] = value
     return meta
+
+
+def sections(text: str) -> dict[str, str]:
+    parts = re.split(r"^## (.+)$", text, flags=re.M)
+    return {title.strip(): body.strip() for title, body in zip(parts[1::2], parts[2::2])}
+
+
+def archive_path(root: Path, version: str) -> Path:
+    return root / "distribution" / f"vibe-planning-{version}.zip"
+
+
+def archive_matches(root: Path, archive: Path) -> bool:
+    expected = {p.relative_to(root).as_posix(): p.read_bytes() for p in plugin_files(root)}
+    with zipfile.ZipFile(archive) as zf:
+        names = zf.namelist()
+        return sorted(names) == sorted(expected) and all(zf.read(n) == expected[n] for n in names)
 
 
 def validate(root: Path) -> tuple[str, list[str]]:
@@ -72,13 +91,17 @@ def validate(root: Path) -> tuple[str, list[str]]:
 
     interface = m["extensions"]["com.openai"]["interface"]
     check(len(interface["shortDescription"]) <= 30, "Sous-titre OpenAI <= 30 caractères")
+    check(0 < len(interface.get("longDescription", "").strip()) <= 4000, "Description longue OpenAI (1 à 4 000 caractères)")
+    check(0 < len(interface.get("defaultPrompt", "").strip()) <= 128, "Invite de démarrage OpenAI (1 à 128 caractères)")
+    for key in ["logo", "composerIcon"]:
+        check(interface.get(key) == "./assets/icon.png", f"Icône OpenAI : {key}")
 
     claude = json.loads((root / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     for key in ["name", "version", "description", "author", "license", "homepage"]:
         check(claude.get(key) == m[key], f"Manifestes concordants : {key}")
     check("extensions" not in claude, "Manifeste Claude sans clé extensions")
-    check(claude.get("icon") == "./.claude-plugin/icon.png", "Chemin de l’icône Claude")
-    icon = (root / ".claude-plugin/icon.png").read_bytes()
+    check(claude.get("icon") == "./assets/icon.png", "Chemin de l’icône Claude")
+    icon = (root / "assets/icon.png").read_bytes()
     width, height = (int.from_bytes(icon[i : i + 4], "big") for i in (16, 20))
     check(
         icon[:8] == b"\x89PNG\r\n\x1a\n" and width == height and 512 <= width <= 2048 and len(icon) < 2_000_000,
@@ -103,7 +126,7 @@ def validate(root: Path) -> tuple[str, list[str]]:
         text = skill_file.read_text(encoding="utf-8")
         parts = text.split("---", 2)
         check(len(parts) == 3 and not parts[0], f"Frontmatter présent : {skill_file.parent.name}")
-        meta = parse_yaml_frontmatter(parts[1], skill_file.parent.name)
+        meta = parse_frontmatter(parts[1], skill_file.parent.name)
         check(set(meta) == {"name", "description"}, f"Champs YAML exacts : {skill_file.parent.name}")
         check(meta["name"] == skill_file.parent.name, f"Nom cohérent avec dossier : {meta['name']}")
         check(isinstance(meta["description"], str) and bool(meta["description"].strip()), f"Description renseignée : {meta['name']}")
@@ -112,6 +135,7 @@ def validate(root: Path) -> tuple[str, list[str]]:
 
     rows = json.loads((root / "references/correspondance.json").read_text(encoding="utf-8"))
     check([r["etape"] for r in rows] == list(range(11)), "Correspondance des étapes 0 à 10")
+    order = {r["livrable"]: r["etape"] for r in rows}
     for r in rows:
         skill_path = root / "skills" / r["skill"] / "SKILL.md"
         template_path = root / r["gabarit"]
@@ -120,6 +144,17 @@ def validate(root: Path) -> tuple[str, list[str]]:
         stext = skill_path.read_text(encoding="utf-8")
         headings = re.findall(r"^## (.+)$", stext, re.M)
         check(headings == CONTRACT, f"Contrat 5 blocs : étape {r['etape']}")
+        blocks = sections(stext)
+        check(all(blocks[title] for title in CONTRACT), f"Blocs non vides : étape {r['etape']}")
+        check(bool(re.search(r"^1\. \S", blocks["Traitements"], re.M)), f"Traitements numérotés : étape {r['etape']}")
+        inputs = set(re.findall(r"`(livrables/[^`]+\.md)`", blocks["Entrées et vérifications"]))
+        check(inputs == set(r["entrees"]), f"Entrées conformes à correspondance.json : étape {r['etape']}")
+        check(all(order.get(i, 99) < r["etape"] for i in inputs), f"Entrées produites en amont : étape {r['etape']}")
+        check(set(re.findall(r"`(livrables/[^`]+\.md)`", stext)) <= set(order), f"Livrables cités existants : étape {r['etape']}")
+        template = template_path.read_text(encoding="utf-8")
+        tblocks = sections(template)
+        check(template.startswith("# ") and len(tblocks) >= 3, f"Gabarit structuré : étape {r['etape']}")
+        check(all(tblocks.values()), f"Rubriques de gabarit non vides : étape {r['etape']}")
         check("../../references/execution.md" in stext, f"Lien règles communes : étape {r['etape']}")
         check(f"Sortie principale : `{r['livrable']}`" in stext, f"Sortie principale cohérente : étape {r['etape']}")
         check(f"../../{r['gabarit']}" in stext, f"Lien gabarit : étape {r['etape']}")
@@ -142,16 +177,33 @@ def validate(root: Path) -> tuple[str, list[str]]:
             dst = (path.parent / rel).resolve() if rel else path.resolve()
             check(dst.is_relative_to(root.resolve()) and dst.is_file(), f"Lien autonome : {path.relative_to(root)} -> {target}")
 
+    # Contrôles propres au dépôt, ignorés lorsque le plugin est isolé.
+    method = root.parent / "methode/instructions"
+    if method.is_dir():
+        for r in rows:
+            sources = list(method.glob(f"{r['etape']:02d}-*.md"))
+            check(len(sources) == 1, f"Instruction de méthode unique : étape {r['etape']}")
+            skill_text = (root / "skills" / r["skill"] / "SKILL.md").read_text(encoding="utf-8")
+            skill_text = skill_text.replace("Lire les [règles communes](../../references/execution.md).\n\n", "")
+            skill_text = skill_text.replace(f" [Gabarit](../../{r['gabarit']}).", "")
+            skill_text = skill_text.replace(" avec [reprise](../reprise/SKILL.md)", "")
+            check(sources[0].read_text(encoding="utf-8").strip() == skill_text.strip(), f"Méthode et compétence identiques : étape {r['etape']}")
+    marketplace = root.parent / ".claude-plugin/marketplace.json"
+    if marketplace.is_file():
+        entries = json.loads(marketplace.read_text(encoding="utf-8"))["plugins"]
+        check([(e["name"], e["source"]) for e in entries] == [(m["name"], f"./{root.name}")], "Catalogue marketplace cohérent")
+
     return m["version"], checks
 
 
 def package(root: Path, version: str) -> tuple[Path, str]:
-    dist = root / "distribution"
-    dist.mkdir(parents=True, exist_ok=True)
-    archive = dist / f"vibe-planning-{version}.zip"
+    archive = archive_path(root, version)
+    archive.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for path in plugin_files(root):
-            zf.write(path, arcname=str(path.relative_to(root)))
+            zf.write(path, arcname=path.relative_to(root).as_posix())
+    if not archive_matches(root, archive):
+        raise ValueError("Archive générée non conforme aux sources")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     return archive, digest
 
@@ -163,11 +215,18 @@ def main() -> int:
 
     try:
         version, checks = validate(ROOT)
+        archive = archive_path(ROOT, version)
+        if not args.package and archive.is_file():
+            if not archive_matches(ROOT, archive):
+                raise ValueError(f"Archive périmée : {archive.name} (relancer avec --package)")
+            checks.append("Archive conforme aux sources")
     except Exception as exc:
         print(f"ÉCHEC : {exc}", file=sys.stderr)
         return 1
 
     print(f"OK — Vibe Planning v{version} : {len(checks)} contrôles réussis.")
+    if not args.package and not archive.is_file():
+        print(f"Archive absente : {archive.name} (à générer avec --package).")
     if args.package:
         archive, digest = package(ROOT, version)
         print(f"Archive : {archive}")

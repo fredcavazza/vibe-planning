@@ -9,7 +9,8 @@ description: "Vibe Planning, étape 8 : segmenter et hiérarchiser les publics (
 
 - `projet.md` ;
 - Opportunité retenue validée (`livrables/06-opportunite-validee.md`) ;
-- Besoins formalisés validés (`livrables/07-analyse-besoins.md`).
+- Besoins formalisés validés (`livrables/07-analyse-besoins.md`) ;
+- Ordres de grandeur de l’analyse du marché (`livrables/03-analyse-marche.md`), pour le critère « Substantiel ».
 
 Vérifier que l’opportunité et les *jobs* sont validés.
 

@@ -17,6 +17,8 @@
 
 ## Avancement des étapes
 
+États possibles : À faire, En cours, À valider, Validé, À réexaminer. Seul « Validé » autorise l’étape suivante.
+
 | Étape | Livrable | Version | État | Validation humaine et date | Réserves / points clés |
 | --- | --- | --- | --- | --- | --- |
 | 0. Cadrage | `projet.md` | v1 | En cours | En attente | |

@@ -2,10 +2,20 @@
 
 Synthèse des évolutions fonctionnelles du plugin Vibe Planning.
 
+## 0.1.1 — 30 décembre 2026
+
+- Entrées complétées aux étapes 6, 8, 9 et 10, afin que chaque étape lise les livrables dont elle dépend.
+- Conduite à tenir à l’étape 1 lorsque la recherche web est indisponible.
+- Cinq états d’avancement définis pour `projet.md`.
+- Déclenchement précisé pour les sept compétences homonymes de Vibe marketing.
+- Manifeste ChatGPT complété (description longue et icônes) ; icône déplacée dans `assets/`.
+- Installation documentée et catalogue `marketplace.json` ajouté au dépôt.
+- Script de vérification sans dépendance à Ruby, avec contrôle du contenu, des entrées et de l’archive.
+
 ## 0.1.0 — 30 décembre 2026
 
 - Version initiale du plugin autonome Vibe Planning.
 - 10 compétences métier séquentielles, de la qualification des sources (CRAAPO) à la *Big Idea* et 3 accroches publicitaires.
 - 4 compétences de support (`initialisation`, `aide`, `suivi`, `reprise`).
 - Suivi unifié dans `projet.md`, règles communes allégées et 11 gabarits Markdown.
-- Manifestes compatibles ChatGPT (`plugin.json`) et Claude (`.claude-plugin/plugin.json`, avec icône `.claude-plugin/icon.png`).
+- Manifestes compatibles ChatGPT (`plugin.json`) et Claude (`.claude-plugin/plugin.json`, avec icône).

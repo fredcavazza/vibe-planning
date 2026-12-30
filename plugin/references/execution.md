@@ -6,6 +6,7 @@
 2. Sans projet existant, démarrer par [initialisation](../skills/initialisation/SKILL.md). Pour une simple question sur la méthode, utiliser [aide](../skills/aide/SKILL.md) sans créer de dossier.
 3. Consulter `projet.md` et les seuls livrables antérieurs requis par l’étape. Revenir aux documents de `documents/` uniquement pour vérifier un point précis.
 4. Accepter une entrée directe à une étape si le cadrage et les entrées équivalentes sont disponibles.
+5. Ne pas confondre avec le plugin Vibe marketing, dont certaines compétences portent le même nom. Un projet Vibe Planning se reconnaît au titre « Suivi du projet Vibe Planning » de son `projet.md`. Si les deux plugins sont actifs et que ni la demande ni le dossier ne permettent de trancher, demander quelle méthode suivre.
 
 ## Fichiers et autorisations
 
@@ -17,6 +18,7 @@
 
 - Distinguer clairement **faits sourcés**, **estimations**, **interprétations** et **hypothèses**.
 - Citer la source et la date au plus près des faits clés. Ne jamais inventer de donnée, de référence, de chiffre ou de verbatim client.
+- Si la recherche web est indisponible, le signaler, demander des documents et poursuivre avec une couverture déclarée partielle, sans citer de source de mémoire.
 - Indiquer « non disponible » lorsqu’une donnée manque plutôt que de la fabriquer.
 - Rappeler que les rôles simulés (*rolestorming*), les scénarios et les formulations JTBD sont des outils d’analyse et non des preuves terrain.
 
@@ -24,5 +26,6 @@
 
 - En cas de donnée manquante bloquante ou de contradiction majeure, suspendre uniquement la partie concernée, exposer l’écart et proposer un arbitrage simple à l’utilisateur. Ne jamais boucler indéfiniment dans une recherche.
 - Soumettre chaque livrable à **validation humaine** avant de passer à l’étape suivante. Une production n’est pas une validation.
-- Consigner décisions, versions, réserves et état d’avancement dans l’unique fichier `projet.md`. Si un choix validé change en amont, signaler les étapes aval à réexaminer sans les réécrire automatiquement.
+- Employer uniquement cinq états dans `projet.md` : **À faire** (non commencée), **En cours** (production ou reprise engagée), **À valider** (livrable produit, en attente de l’utilisateur), **Validé** (accord explicite et daté de l’utilisateur), **À réexaminer** (une décision amont a changé). Seul l’état « Validé » autorise l’étape suivante.
+- Consigner décisions, versions, réserves et état d’avancement dans l’unique fichier `projet.md`. Si un choix validé change en amont, passer les étapes aval concernées à l’état « À réexaminer » sans les réécrire automatiquement.
 - Si la conversation s’allonge (par exemple après l’étape 6), proposer de continuer dans une nouvelle conversation en utilisant [reprise](../skills/reprise/SKILL.md).

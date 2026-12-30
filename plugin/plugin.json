@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vibe-planning",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Harnais méthodologique allégé : 10 compétences de planning stratégique et 4 compétences de support, du signal faible à la Big Idea.",
   "author": {
     "name": "Frédéric CAVAZZA"
@@ -12,11 +12,14 @@
       "interface": {
         "displayName": "Vibe Planning",
         "shortDescription": "Planning stratégique assisté",
+        "longDescription": "Vibe Planning vous accompagne d’un signal faible ou d’une opportunité de marché jusqu’à une Big Idea et trois accroches publicitaires. Après un cadrage initial, dix étapes séquentielles couvrent la qualification des sources, la synthèse, l’analyse du marché, les scénarios d’évolution, les opportunités, leur sélection, les besoins, la cible prioritaire, l’insight et les accroches.\n\nChaque étape produit un livrable court que vous validez avant de poursuivre. Le suivi tient dans un fichier unique, projet.md. Les scénarios, besoins et rôles simulés restent des hypothèses à confronter au terrain.",
         "developerName": "Frédéric CAVAZZA",
         "capabilities": [],
         "defaultPrompt": "Aide-moi à cadrer un projet avec Vibe Planning.",
         "category": "Productivity",
-        "websiteURL": "https://vibe-planning.fr/"
+        "websiteURL": "https://vibe-planning.fr/",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
       }
     }
   },

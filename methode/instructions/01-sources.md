@@ -1,6 +1,6 @@
 ---
 name: sources
-description: "Vibe Planning, étape 1 : collecter et qualifier les sources selon CRAAPO. Hors conception du plugin."
+description: "Vibe Planning, étape 1 : collecter et qualifier les sources selon CRAAPO. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
 ---
 
 # Étape 1 : collecter et qualifier les sources
@@ -27,7 +27,7 @@ Les documents fournis et les sources externes retenues sont qualifiés selon CRA
 
 ## Arrêts et validation
 
-Suspendre si le cadrage indispensable manque. Si la couverture reste insuffisante après une recherche bornée, ne pas chercher indéfiniment : présenter le corpus qualifié, signaler les angles non couverts et proposer soit d’ajouter des documents, soit d’accepter une couverture partielle.
+Suspendre si le cadrage indispensable manque. Si la recherche web est indisponible, l’annoncer d’emblée, demander à l’utilisateur d’ajouter des documents (études, articles enregistrés) dans `documents/`, qualifier uniquement les sources effectivement consultées et marquer la couverture comme partielle ; ne jamais citer de source de mémoire. Si la couverture reste insuffisante après une recherche bornée, ne pas chercher indéfiniment : présenter le corpus qualifié, signaler les angles non couverts et proposer soit d’ajouter des documents, soit d’accepter une couverture partielle.
 
 **Validation humaine.** Faire valider le corpus annoté, sa pertinence et les lacunes acceptées avant l’étape 2, puis mettre à jour `projet.md`.
 

@@ -1,6 +1,6 @@
 ---
 name: aide
-description: "Vibe Planning : expliquer la méthode en 10 étapes, ses limites et les compétences disponibles."
+description: "Vibe Planning : expliquer la méthode en 10 étapes, ses limites et les compétences disponibles. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing."
 ---
 
 # Aider l’utilisateur

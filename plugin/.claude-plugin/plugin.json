@@ -1,12 +1,12 @@
 {
   "name": "vibe-planning",
   "displayName": "Vibe Planning",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Harnais méthodologique allégé : 10 compétences de planning stratégique et 4 compétences de support, du signal faible à la Big Idea.",
   "author": {
     "name": "Frédéric CAVAZZA"
   },
   "homepage": "https://vibe-planning.fr/",
   "license": "CC-BY-ND-4.0",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./assets/icon.png"
 }

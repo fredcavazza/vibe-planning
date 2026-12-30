@@ -10,7 +10,8 @@ description: "Vibe Planning, étape 9 : formuler l’insight et rédiger un brie
 - `projet.md` ;
 - Opportunité retenue (`livrables/06-opportunite-validee.md`) ;
 - Besoins formalisés (`livrables/07-analyse-besoins.md`) ;
-- Cible prioritaire validée (`livrables/08-segments-clients.md`).
+- Cible prioritaire validée (`livrables/08-segments-clients.md`) ;
+- Faits sourcés de la note de synthèse (`livrables/02-synthese-sources.md`), pour les raisons de croire.
 
 Vérifier que la cible prioritaire et les *jobs* sont validés.
 
