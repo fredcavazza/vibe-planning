@@ -1,0 +1,68 @@
+[
+  {
+    "etape": 0,
+    "skill": "initialisation",
+    "livrable": "projet.md",
+    "gabarit": "templates/projet.md"
+  },
+  {
+    "etape": 1,
+    "skill": "sources",
+    "livrable": "livrables/01-sources.md",
+    "gabarit": "templates/01-sources.md"
+  },
+  {
+    "etape": 2,
+    "skill": "synthese-sources",
+    "livrable": "livrables/02-synthese-sources.md",
+    "gabarit": "templates/02-synthese-sources.md"
+  },
+  {
+    "etape": 3,
+    "skill": "analyse-marche",
+    "livrable": "livrables/03-analyse-marche.md",
+    "gabarit": "templates/03-analyse-marche.md"
+  },
+  {
+    "etape": 4,
+    "skill": "evolutions-marche",
+    "livrable": "livrables/04-evolutions-marche.md",
+    "gabarit": "templates/04-evolutions-marche.md"
+  },
+  {
+    "etape": 5,
+    "skill": "liste-opportunites",
+    "livrable": "livrables/05-liste-opportunites.md",
+    "gabarit": "templates/05-liste-opportunites.md"
+  },
+  {
+    "etape": 6,
+    "skill": "opportunite-validee",
+    "livrable": "livrables/06-opportunite-validee.md",
+    "gabarit": "templates/06-opportunite-validee.md"
+  },
+  {
+    "etape": 7,
+    "skill": "analyse-besoins",
+    "livrable": "livrables/07-analyse-besoins.md",
+    "gabarit": "templates/07-analyse-besoins.md"
+  },
+  {
+    "etape": 8,
+    "skill": "segments-clients",
+    "livrable": "livrables/08-segments-clients.md",
+    "gabarit": "templates/08-segments-clients.md"
+  },
+  {
+    "etape": 9,
+    "skill": "insight-marche",
+    "livrable": "livrables/09-insight-marche.md",
+    "gabarit": "templates/09-insight-marche.md"
+  },
+  {
+    "etape": 10,
+    "skill": "accroches-publicitaires",
+    "livrable": "livrables/10-accroches-publicitaires.md",
+    "gabarit": "templates/10-accroches-publicitaires.md"
+  }
+]

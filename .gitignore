@@ -1,0 +1,21 @@
+# Documents hors périmètre versionné
+cas/
+offre/
+site/
+archives/
+
+# Archives de distribution (conservées en local ou dans les releases GitHub)
+plugin/distribution/
+
+# Artefacts système et temporaires
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+
+# Configuration locale et secrets
+.env
+.env.*
+*.pem
+*.key
