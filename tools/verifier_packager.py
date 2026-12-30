@@ -8,7 +8,7 @@ import re
 import sys
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "plugin"
 CONTRACT = [
     "Entrées et vérifications",
     "Traitements",
@@ -16,6 +16,11 @@ CONTRACT = [
     "Arrêts et validation",
     "Transmission",
 ]
+# Consigne propre au plugin, absente de la méthode.
+VERSION_CHECK = (
+    "Avant toute question, contrôler la version du plugin avec [mise-a-jour](../mise-a-jour/SKILL.md), "
+    "sans bloquer le cadrage si la vérification est impossible.\n\n"
+)
 STATES = ["À faire", "En cours", "À valider", "Validé", "À réexaminer", "Sautée"]
 
 
@@ -117,11 +122,14 @@ def validate(root: Path) -> tuple[str, list[str]]:
     changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
     check(m["version"] in readme, "Version présente dans README.md")
     check(m["version"] in changelog, "Version présente dans CHANGELOG.md")
+    check("support@vibe-planning.fr" in readme, "Adresse de support dans README.md")
+    code = [f for f in root.rglob("*") if f.suffix in {".py", ".sh", ".js", ".ts"} and "distribution" not in f.parts]
+    check(not code, "Aucun script dans le dossier du plugin")
     check("https://creativecommons.org/licenses/by-nd/4.0/" in readme, "Licence URL dans README.md")
     check("https://creativecommons.org/licenses/by-nd/4.0/" in license_text, "Licence URL dans LICENSE")
 
     skills = sorted((root / "skills").glob("*/SKILL.md"))
-    check(len(skills) == 14, "14 compétences présentes (10 métier + 4 support)")
+    check(len(skills) == 15, "15 compétences présentes (10 métier + 5 support)")
     names: list[str] = []
     for skill_file in skills:
         text = skill_file.read_text(encoding="utf-8")
@@ -131,9 +139,15 @@ def validate(root: Path) -> tuple[str, list[str]]:
         check(set(meta) == {"name", "description"}, f"Champs YAML exacts : {skill_file.parent.name}")
         check(meta["name"] == skill_file.parent.name, f"Nom cohérent avec dossier : {meta['name']}")
         check(isinstance(meta["description"], str) and bool(meta["description"].strip()), f"Description renseignée : {meta['name']}")
-        check("Vibe Planning" in meta["description"] and "exclure Vibe marketing" in meta["description"], f"Déclenchement distinct de Vibe marketing : {meta['name']}")
+        check("À utiliser " in meta["description"] and "Vibe Planning" in meta["description"], f"Déclenchement explicite : {meta['name']}")
+        check("Vibe marketing" not in text and "Hors conception" not in text, f"Aucune mention interne : {meta['name']}")
         names.append(meta["name"])
     check(len(names) == len(set(names)), "Unicité des noms de compétences")
+
+    init_text = (root / "skills/initialisation/SKILL.md").read_text(encoding="utf-8")
+    update_text = (root / "skills/mise-a-jour/SKILL.md").read_text(encoding="utf-8")
+    check(VERSION_CHECK in init_text, "Contrôle de version appelé à l’initialisation")
+    check("Ne lancer aucune commande avant l’accord explicite" in update_text, "Mise à jour soumise à accord")
 
     rows = json.loads((root / "references/correspondance.json").read_text(encoding="utf-8"))
     check([r["etape"] for r in rows] == list(range(11)), "Correspondance des étapes 0 à 10")
@@ -177,7 +191,7 @@ def validate(root: Path) -> tuple[str, list[str]]:
         text = path.read_text(encoding="utf-8")
         check("/Users/" not in text and "/root/" not in text, f"Aucun chemin personnel : {path.relative_to(root)}")
         for target in re.findall(r"\]\(([^)]+)\)", text):
-            if "://" in target:
+            if "://" in target or target.startswith("mailto:"):
                 continue
             rel = target.split("#", 1)[0]
             dst = (path.parent / rel).resolve() if rel else path.resolve()
@@ -192,6 +206,7 @@ def validate(root: Path) -> tuple[str, list[str]]:
             skill_text = (root / "skills" / r["skill"] / "SKILL.md").read_text(encoding="utf-8")
             skill_text = skill_text.replace("Lire les [règles communes](../../references/execution.md).\n\n", "")
             skill_text = skill_text.replace(f" [Gabarit](../../{r['gabarit']}).", "")
+            skill_text = skill_text.replace(VERSION_CHECK, "")
             skill_text = skill_text.replace(" avec [reprise](../reprise/SKILL.md)", "")
             check(sources[0].read_text(encoding="utf-8").strip() == skill_text.strip(), f"Méthode et compétence identiques : étape {r['etape']}")
     marketplace = root.parent / ".claude-plugin/marketplace.json"

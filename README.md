@@ -5,7 +5,8 @@ Harnais méthodologique de planning stratégique reposant sur l’IA générativ
 ## Organisation
 
 - `methode/` : processus complet (`processus.md`) et instructions simplifiées des étapes 0 à 10 (`instructions/`).
-- `plugin/` : plugin autonome `vibe-planning` (manifestes ChatGPT et Claude, icône, 14 compétences, 11 gabarits, références communes et outil de vérification/packaging `tools/verifier_packager.py`).
+- `plugin/` : plugin autonome `vibe-planning` (manifestes ChatGPT et Claude, icône, 15 compétences, 11 gabarits et références communes).
+- `tools/verifier_packager.py` : outil de vérification et de packaging, non inclus dans le plugin.
 - `.claude-plugin/marketplace.json` : catalogue permettant l’installation depuis ce dépôt.
 - `plugin/distribution/` *(exclu de Git)* : archives ZIP locales de distribution.
 
@@ -24,12 +25,13 @@ Les autres modes d’installation sont décrits dans le [README du plugin](plugi
 Python 3.9 ou version ultérieure suffit, sans autre dépendance. Le contrôle échoue si l’archive de la version courante ne correspond plus aux sources ; l’option `--package` la régénère.
 
 ```bash
-python3 plugin/tools/verifier_packager.py
-python3 plugin/tools/verifier_packager.py --package
+python3 tools/verifier_packager.py
+python3 tools/verifier_packager.py --package
 ```
 
 ## Informations
 
 - Site web : [vibe-planning.fr](https://vibe-planning.fr/)
 - Auteur : [Frédéric CAVAZZA](https://fredcavazza.net/)
+- Support : [support@vibe-planning.fr](mailto:support@vibe-planning.fr)
 - Licence : [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)

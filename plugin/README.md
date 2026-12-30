@@ -6,11 +6,11 @@ Vibe Planning est un harnais méthodologique inspiré du *Vibe Coding* et du pla
 
 ## Installation
 
-- **Claude Code** (version 2.1.275 ou ultérieure) : saisir `/plugin install vibe-planning --marketplace fredcavazza/vibe-planning`. Un accès au dépôt GitHub est nécessaire tant qu’il est privé.
-- **Application Claude** : importer l’archive `vibe-planning-0.1.2.zip` depuis la gestion des plugins, si votre offre et votre organisation l’autorisent.
+- **Claude Code** (version 2.1.275 ou ultérieure) : saisir `/plugin install vibe-planning --marketplace fredcavazza/vibe-planning`.
+- **Application Claude** : télécharger l’archive ZIP de la dernière version depuis la [page des versions](https://github.com/fredcavazza/vibe-planning/releases), puis l’importer depuis la gestion des plugins, si votre offre et votre organisation l’autorisent.
 - **ChatGPT** : le manifeste `plugin.json` suit le format Agent Plugins ; l’installation dépend des options ouvertes sur votre compte.
 
-Pour vérifier l’installation, demander : « Explique-moi la méthode Vibe Planning et ses limites. » Si le plugin Vibe marketing est aussi actif, citer « Vibe Planning » dans vos demandes, car certaines compétences portent le même nom ou traitent un sujet proche.
+Pour vérifier l’installation, demander : « Explique-moi la méthode Vibe Planning et ses limites. » Si d’autres plugins de marketing sont actifs, citer « Vibe Planning » dans vos demandes pour lever toute ambiguïté.
 
 ## Pour commencer
 
@@ -22,6 +22,7 @@ Autres demandes possibles :
 
 - « Explique-moi la méthode Vibe Planning et ses limites. »
 - « Reprends mon projet à partir de `projet.md`. »
+- « Vérifie que Vibe Planning est à jour. »
 - « Passe directement à l’étape 7 (Jobs to be done) à partir de cette opportunité. »
 
 ## Les 10 étapes du processus
@@ -39,11 +40,13 @@ Autres demandes possibles :
 | 9 | Formuler l’insight | Tension consommateur, brief créatif | `09-insight-marche.md` |
 | 10 | Définir une accroche publicitaire | *Big Idea* | `10-accroches-publicitaires.md` |
 
-Les 4 compétences de support (`initialisation`, `aide`, `suivi`, `reprise`) accompagnent le cadrage, l’orientation et la continuité dans un fichier unique `projet.md`.
+Les 5 compétences de support accompagnent le cadrage, l’orientation et la continuité dans un fichier unique `projet.md` (`initialisation`, `aide`, `suivi`, `reprise`) et vérifient que le plugin est à jour (`mise-a-jour`).
 
 ## Données et sécurité
 
-- Le plugin contient uniquement des consignes et des gabarits en texte. Il n’exécute aucun code serveur et ne transmet aucune donnée de lui-même.
+- Le plugin contient uniquement des consignes, des gabarits et des références en texte, ainsi qu’une icône. Il n’embarque aucun script et ne transmet aucune donnée sur vous ou vos projets.
+- À l’initialisation d’un projet, il demande à l’application de lire le numéro de la dernière version dans un fichier du dépôt GitHub. GitHub reçoit alors une requête web ordinaire. Si une version plus récente existe, la mise à jour est proposée ; dans Claude Code, les commandes `claude plugin` nécessaires ne sont lancées qu’avec votre accord.
+- Le contenu de vos projets est traité par l’application d’IA que vous utilisez, selon ses propres conditions.
 - La recherche web et l’accès aux fichiers reposent sur les outils et autorisations de votre application.
 - Les livrables restent dans votre dossier local. Le plugin ne lance ni production finale ni diffusion de campagne.
 
@@ -51,13 +54,17 @@ Les 4 compétences de support (`initialisation`, `aide`, `suivi`, `reprise`) acc
 
 Les scénarios, opportunités, *jobs*, cibles et insights produits restent des hypothèses de travail tant qu’ils ne sont pas confrontés au terrain. Les rôles simulés (*rolestorming*) ne constituent pas des preuves clients.
 
+## Support
+
+Pour une question, un problème d’utilisation ou le signalement d’une faille de sécurité, écrire à [support@vibe-planning.fr](mailto:support@vibe-planning.fr), en précisant la version du plugin et l’application utilisée. Ne pas joindre de données confidentielles.
+
 ## Ressources
 
 - [Catalogue des compétences](references/catalogue.md)
 - [Règles communes d’exécution](references/execution.md)
 - [Historique des versions](CHANGELOG.md)
 
-Version : **0.1.2**  
+Version : **0.1.3**  
 Site web : [vibe-planning.fr](https://vibe-planning.fr/)  
 Auteur : [Frédéric CAVAZZA](https://fredcavazza.net/)  
 Licence : [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)

@@ -121,7 +121,7 @@ Si la conversation s’allonge — par exemple après la sélection de l’oppor
 
 ## Compétences de support
 
-Le plugin complète les 10 compétences métier par quatre compétences de support, soit **14 compétences au total**.
+Le plugin complète les 10 compétences métier par cinq compétences de support, soit **15 compétences au total**.
 
 | Compétences | Rôles |
 | --- | --- |
@@ -129,4 +129,5 @@ Le plugin complète les 10 compétences métier par quatre compétences de suppo
 | `aide` | Expliquer la démarche, ses limites et les compétences disponibles. |
 | `suivi` | Consulter ou mettre à jour `projet.md` (décisions, versions, réserves et dépendances). |
 | `reprise` | Reprendre un projet en cours, changer de conversation ou entrer directement à une étape. |
+| `mise-a-jour` | Vérifier la version du plugin et proposer la mise à jour. |
 

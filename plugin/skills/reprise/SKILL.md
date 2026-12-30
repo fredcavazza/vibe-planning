@@ -1,6 +1,6 @@
 ---
 name: reprise
-description: "Vibe Planning : reprendre un projet en cours, changer de conversation ou entrer directement à une étape. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing."
+description: "Vibe Planning : reprendre un projet en cours, changer de conversation ou entrer directement à une étape. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Reprendre le projet

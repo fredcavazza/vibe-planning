@@ -1,6 +1,6 @@
 # Catalogue des compétences Vibe Planning
 
-Le plugin regroupe **14 compétences** : 10 compétences métier séquentielles et 4 compétences de support. Consulter uniquement la compétence utile à l’étape en cours.
+Le plugin regroupe **15 compétences** : 10 compétences métier séquentielles et 5 compétences de support. Consulter uniquement la compétence utile à l’étape en cours.
 
 ## Les 10 compétences métier
 
@@ -17,12 +17,13 @@ Le plugin regroupe **14 compétences** : 10 compétences métier séquentielles 
 | 9 | [insight-marche](../skills/insight-marche/SKILL.md) | Tension consommateur, brief créatif | `livrables/09-insight-marche.md` |
 | 10 | [accroches-publicitaires](../skills/accroches-publicitaires/SKILL.md) | *Big Idea* | `livrables/10-accroches-publicitaires.md` |
 
-## Les 4 compétences de support
+## Les 5 compétences de support
 
 - [initialisation](../skills/initialisation/SKILL.md) : cadrer un nouveau projet et créer son dossier (étape 0).
 - [aide](../skills/aide/SKILL.md) : expliquer la méthode, ses limites et les compétences disponibles.
 - [suivi](../skills/suivi/SKILL.md) : consulter ou mettre à jour `projet.md` (décisions, versions, réserves et dépendances).
 - [reprise](../skills/reprise/SKILL.md) : reprendre un projet, changer de conversation ou entrer directement à une étape.
+- [mise-a-jour](../skills/mise-a-jour/SKILL.md) : vérifier la version du plugin et proposer la mise à jour.
 
 ## Référence transversale
 

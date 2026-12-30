@@ -6,7 +6,7 @@
 2. Sans projet existant, démarrer par [initialisation](../skills/initialisation/SKILL.md). Pour une simple question sur la méthode, utiliser [aide](../skills/aide/SKILL.md) sans créer de dossier.
 3. Consulter `projet.md` et les seuls livrables antérieurs requis par l’étape. Revenir aux documents de `documents/` uniquement pour vérifier un point précis.
 4. Accepter une entrée directe à une étape si le cadrage est validé et si les entrées requises, ou des pièces équivalentes, sont disponibles. Avec l’accord de l’utilisateur, passer les étapes non réalisées à l’état « Sautée » et noter dans `projet.md` la pièce équivalente utilisée (à déposer dans `documents/`) ou son absence. Si une étape ultérieure requiert le livrable d’une étape sautée, utiliser cette pièce ; à défaut, la demander ou proposer de réaliser l’étape manquante.
-5. Ne pas confondre avec le plugin Vibe marketing, dont certaines compétences portent le même nom ou traitent un sujet proche. Un projet Vibe Planning se reconnaît au titre « Suivi du projet Vibe Planning » de son `projet.md`. Si les deux plugins sont actifs et que ni la demande ni le dossier ne permettent de trancher, demander quelle méthode suivre.
+5. Un projet Vibe Planning se reconnaît au titre « Suivi du projet Vibe Planning » de son `projet.md`. Si un autre plugin actif propose des compétences proches et que ni la demande ni le dossier ne permettent de trancher, demander à l’utilisateur quelle méthode suivre.
 
 ## Fichiers et autorisations
 

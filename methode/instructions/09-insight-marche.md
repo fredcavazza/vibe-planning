@@ -1,6 +1,6 @@
 ---
 name: insight-marche
-description: "Vibe Planning, étape 9 : formuler l’insight et rédiger un brief créatif d’une page. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 9 : formuler l’insight et rédiger un brief créatif d’une page. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Étape 9 : formuler l’insight

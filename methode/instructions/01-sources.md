@@ -1,6 +1,6 @@
 ---
 name: sources
-description: "Vibe Planning, étape 1 : collecter et qualifier les sources selon CRAAPO. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 1 : collecter et qualifier les sources selon CRAAPO. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Étape 1 : collecter et qualifier les sources

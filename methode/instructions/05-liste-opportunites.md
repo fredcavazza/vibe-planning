@@ -1,6 +1,6 @@
 ---
 name: liste-opportunites
-description: "Vibe Planning, étape 5 : générer des opportunités avec la méthode SCAMPER. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 5 : générer des opportunités avec la méthode SCAMPER. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Étape 5 : générer des opportunités

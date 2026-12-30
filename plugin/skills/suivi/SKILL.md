@@ -1,6 +1,6 @@
 ---
 name: suivi
-description: "Vibe Planning : consulter ou mettre à jour projet.md (décisions, versions, réserves et dépendances). Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing."
+description: "Vibe Planning : consulter ou mettre à jour projet.md (décisions, versions, réserves et dépendances). À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Suivre le projet

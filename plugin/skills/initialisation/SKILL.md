@@ -1,6 +1,6 @@
 ---
 name: initialisation
-description: "Vibe Planning, étape 0 : cadrer un nouveau projet et créer son dossier. Si la demande cite Vibe Planning ou vise une Big Idea à partir d’un signal faible ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 0 : cadrer un nouveau projet et créer son dossier. À utiliser si la demande cite Vibe Planning ou vise une Big Idea à partir d’un signal faible."
 ---
 
 # Étape 0 : cadrer le projet
@@ -11,6 +11,8 @@ Lire les [règles communes](../../references/execution.md).
 
 - Demande initiale de l’utilisateur (signal faible, intuition, opportunité ou problématique) ;
 - Documents éventuellement déjà fournis.
+
+Avant toute question, contrôler la version du plugin avec [mise-a-jour](../mise-a-jour/SKILL.md), sans bloquer le cadrage si la vérification est impossible.
 
 Vérifier d’abord si un dossier projet existe déjà ; dans ce cas, proposer de le reprendre avec [reprise](../reprise/SKILL.md) plutôt que d’en créer un nouveau.
 

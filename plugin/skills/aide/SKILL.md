@@ -1,6 +1,6 @@
 ---
 name: aide
-description: "Vibe Planning : expliquer la méthode en 10 étapes, ses limites et les compétences disponibles. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing."
+description: "Vibe Planning : expliquer la méthode en 10 étapes, ses limites et les compétences disponibles. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Aider l’utilisateur
@@ -8,6 +8,6 @@ description: "Vibe Planning : expliquer la méthode en 10 étapes, ses limites e
 Présenter brièvement la méthode Vibe Planning en fonction de la question posée, sans créer de dossier ni lancer d’étape métier.
 
 - Consulter le [catalogue](../../references/catalogue.md) ou le [manuel](../../README.md) uniquement si nécessaire.
-- Rappeler le principe : passer plus rapidement d’un signal faible ou d’une opportunité de marché à une *Big Idea* et trois accroches publicitaires, en **10 étapes séquentielles** précédées d’un cadrage (étape 0), complétées par 4 compétences de support (14 compétences au total).
+- Rappeler le principe : passer plus rapidement d’un signal faible ou d’une opportunité de marché à une *Big Idea* et trois accroches publicitaires, en **10 étapes séquentielles** précédées d’un cadrage (étape 0), complétées par 5 compétences de support (15 compétences au total).
 - Préciser le partage des rôles et les limites : l’IA assiste la recherche, la structuration et la rédaction ; l’utilisateur fournit le contexte, vérifie et valide chaque livrable. Les scénarios, opportunités, *jobs* et *rolestorming* restent des hypothèses tant qu’ils ne sont pas testés sur le terrain.
 - Proposer des formulations simples pour démarrer, par exemple : « Aide-moi à cadrer un projet avec Vibe Planning » ou « Reprends mon projet à partir de `projet.md` ».

@@ -1,6 +1,6 @@
 ---
 name: initialisation
-description: "Vibe Planning, étape 0 : cadrer un nouveau projet et créer son dossier. Si la demande cite Vibe Planning ou vise une Big Idea à partir d’un signal faible ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 0 : cadrer un nouveau projet et créer son dossier. À utiliser si la demande cite Vibe Planning ou vise une Big Idea à partir d’un signal faible."
 ---
 
 # Étape 0 : cadrer le projet

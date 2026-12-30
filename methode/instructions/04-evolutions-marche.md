@@ -1,6 +1,6 @@
 ---
 name: evolutions-marche
-description: "Vibe Planning, étape 4 : explorer les évolutions du marché selon ARIS. Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 4 : explorer les évolutions du marché selon ARIS. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Étape 4 : explorer les évolutions

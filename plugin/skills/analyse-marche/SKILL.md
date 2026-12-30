@@ -1,6 +1,6 @@
 ---
 name: analyse-marche
-description: "Vibe Planning, étape 3 : analyser et dimensionner le marché (PESTEL, Porter, ordres de grandeur). Si la demande cite Vibe Planning ou un projet Vibe Planning en cours ; exclure Vibe marketing. Hors conception du plugin."
+description: "Vibe Planning, étape 3 : analyser et dimensionner le marché (PESTEL, Porter, ordres de grandeur). À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
 ---
 
 # Étape 3 : analyser et dimensionner le marché

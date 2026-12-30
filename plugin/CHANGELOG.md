@@ -2,6 +2,14 @@
 
 Synthèse des évolutions fonctionnelles du plugin Vibe Planning.
 
+## 0.1.3 — 30 décembre 2026
+
+- Compétence de support `mise-a-jour` ajoutée (15 compétences au total) : contrôle de la version à l’initialisation et mise à jour proposée, lancée uniquement après accord.
+- Descriptions des compétences simplifiées : conditions d’utilisation formulées positivement, mentions internes retirées.
+- Règle de distinction avec les autres plugins généralisée dans les règles communes.
+- Adresse de support ajoutée au README ; instructions d’installation et section « Données et sécurité » réécrites pour un usage public.
+- Script de vérification déplacé hors du dossier du plugin, qui ne contient plus aucun code.
+
 ## 0.1.2 — 30 décembre 2026
 
 - Déclenchement précisé pour les sept compétences restantes : les 14 compétences excluent désormais explicitement Vibe marketing.
