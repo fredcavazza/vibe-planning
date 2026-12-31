@@ -7,10 +7,10 @@ Vibe Planning est un harnais méthodologique inspiré du *Vibe Coding* et du pla
 ## Installation
 
 - **Claude Code** (version 2.1.275 ou ultérieure) : saisir `/plugin install vibe-planning --marketplace fredcavazza/vibe-planning`.
-- **Application Claude** : télécharger l’archive ZIP de la dernière version depuis la [page des versions](https://github.com/fredcavazza/vibe-planning/releases), puis l’importer depuis la gestion des plugins, si votre offre et votre organisation l’autorisent.
-- **ChatGPT** : le manifeste `plugin.json` suit le format Agent Plugins ; l’installation dépend des options ouvertes sur votre compte.
+- **Application Claude** : télécharger l’archive ZIP de la dernière version sur [vibe-planning.fr](https://vibe-planning.fr/), puis l’importer depuis la gestion des plugins, si votre offre et votre organisation l’autorisent.
+- **ChatGPT et autres applications compatibles** : télécharger l’archive sur [vibe-planning.fr](https://vibe-planning.fr/). Le manifeste `plugin.json` suit le format Agent Plugins ; les modalités d’importation dépendent des fonctionnalités accessibles avec votre offre.
 
-Pour vérifier l’installation, demander : « Explique-moi la méthode Vibe Planning et ses limites. » Si d’autres plugins de marketing sont actifs, citer « Vibe Planning » dans vos demandes pour lever toute ambiguïté.
+Pour vérifier l’installation, demander : « Explique-moi la méthode Vibe Planning et ses limites. » Si d’autres plugins de marketing sont actifs, citer « Vibe Planning » et préciser l’étape ou l’action souhaitée (cadrage, analyse d’une opportunité, reprise, etc.) pour lever toute ambiguïté.
 
 ## Pour commencer
 
@@ -45,10 +45,10 @@ Les 5 compétences de support accompagnent le cadrage, l’orientation et la con
 ## Données et sécurité
 
 - Le plugin contient uniquement des consignes, des gabarits et des références en texte, ainsi qu’une icône. Il n’embarque aucun script et ne transmet aucune donnée sur vous ou vos projets.
-- À l’initialisation d’un projet, il demande à l’application de lire le numéro de la dernière version dans un fichier du dépôt GitHub. GitHub reçoit alors une requête web ordinaire. Si une version plus récente existe, la mise à jour est proposée ; dans Claude Code, les commandes `claude plugin` nécessaires ne sont lancées qu’avec votre accord.
+- À l’initialisation d’un projet, il demande à l’application de lire la rubrique de téléchargement de [vibe-planning.fr](https://vibe-planning.fr/). Le site reçoit uniquement une requête web ordinaire, sans données du projet. Si une version plus récente est distribuée, la mise à jour est proposée ; dans Claude Code, les commandes `claude plugin` nécessaires ne sont lancées qu’avec votre accord. Si le site est inaccessible, le projet continue.
 - Le contenu de vos projets est traité par l’application d’IA que vous utilisez, selon ses propres conditions.
 - La recherche web et l’accès aux fichiers reposent sur les outils et autorisations de votre application.
-- Les livrables restent dans votre dossier local. Le plugin ne lance ni production finale ni diffusion de campagne.
+- Les livrables sont enregistrés dans l’espace de travail autorisé : dossier local ou espace cloud persistant, selon les outils disponibles. Si seul un espace temporaire est accessible, conservez les fichiers Markdown fournis lors de chaque validation ou le ZIP de reprise proposé avant un changement de conversation. Le plugin ne lance ni production finale ni diffusion de campagne.
 
 ## Limites
 
@@ -64,7 +64,7 @@ Pour une question, un problème d’utilisation ou le signalement d’une faille
 - [Règles communes d’exécution](references/execution.md)
 - [Historique des versions](CHANGELOG.md)
 
-Version : **0.1.3**  
+Version : **0.1.4**\
 Site web : [vibe-planning.fr](https://vibe-planning.fr/)  
 Auteur : [Frédéric CAVAZZA](https://fredcavazza.net/)  
 Licence : [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)

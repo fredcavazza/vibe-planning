@@ -1,6 +1,6 @@
 ---
 name: opportunite-validee
-description: "Vibe Planning, étape 6 : sélectionner et éprouver une opportunité (matrice attractivité × faisabilité, puis rolestorming). À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
+description: "Vibe Planning, étape 6 : sélectionner et éprouver une opportunité (matrice attractivité × faisabilité, puis rolestorming). À utiliser dans un projet Vibe Planning pour hiérarchiser, éprouver et choisir une opportunité prioritaire."
 ---
 
 # Étape 6 : sélectionner et éprouver

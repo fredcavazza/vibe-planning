@@ -23,7 +23,7 @@ La démarche comprend un cadrage initial (étape 0) suivi de **10 étapes métie
 
 Préciser la problématique ou le signal faible de départ, la marque, l’offre ou le marché étudié, le territoire, la période, les contraintes et les critères de réussite. Recenser les documents disponibles.
 
-Créer ou reprendre le dossier du projet (`projet.md`, `documents/`, `livrables/`). Indiquer à l’utilisateur où déposer ses documents et regrouper tous les fichiers qu’il fournit dans `documents/`.
+Créer ou reprendre le dossier du projet (`projet.md`, `documents/`, `livrables/`) dans un espace de travail autorisé (local ou cloud). Indiquer à l’utilisateur où déposer ou joindre ses documents et regrouper les fichiers accessibles dans `documents/`. Distinguer stockage persistant et espace temporaire ; consigner l’emplacement réel dans `projet.md`.
 
 **Livrable attendu** — Un cadrage partagé, consigné dans `projet.md`, et les documents nécessaires aux étapes retenues.
 
@@ -115,7 +115,7 @@ Au début d’une étape, consulter `projet.md` et les seuls livrables antérieu
 
 Pour rester simple, le pilotage repose sur un unique fichier de suivi (`projet.md`) qui consigne le cadrage, les décisions, les versions, les réserves et le statut de validation de chaque étape. Six états sont utilisés : « À faire », « En cours », « À valider », « Validé », « À réexaminer » et « Sautée ». Seuls « Validé » et « Sautée » autorisent l’étape suivante. La méthode n’impose ni registre d’incertitudes séparé, ni journal de retour d’expérience, ni synthèses bureautiques cumulatives entre étapes.
 
-Si la conversation s’allonge — par exemple après la sélection de l’opportunité à l’étape 6 —, proposer de poursuivre dans une nouvelle conversation avec un texte prêt à copier-coller indiquant le chemin de `projet.md`, la dernière étape validée, l’étape suivante, les livrables utiles et les points ouverts.
+Si la conversation s’allonge — par exemple après la sélection de l’opportunité à l’étape 6 —, proposer de poursuivre dans une nouvelle conversation avec un texte prêt à copier-coller indiquant l’emplacement et le mode de stockage de `projet.md`, la dernière étape validée, l’étape suivante, les livrables utiles et les points ouverts. Si l’espace est temporaire, fournir les fichiers actualisés à conserver à chaque validation et proposer un ZIP de reprise (ou les fichiers séparés) avant le changement de conversation.
 
 À l’issue de l’étape 10, remettre le dossier final (livrables validés, brief d’une page, concept *Big Idea* et 3 accroches) en précisant le statut de validation et les vérifications terrain éventuelles. Une synthèse finale (Markdown, Word ou PowerPoint) peut être générée sur demande explicite, sans ajouter d’étape au processus.
 
@@ -129,5 +129,5 @@ Le plugin complète les 10 compétences métier par cinq compétences de support
 | `aide` | Expliquer la démarche, ses limites et les compétences disponibles. |
 | `suivi` | Consulter ou mettre à jour `projet.md` (décisions, versions, réserves et dépendances). |
 | `reprise` | Reprendre un projet en cours, changer de conversation ou entrer directement à une étape. |
-| `mise-a-jour` | Vérifier la version du plugin et proposer la mise à jour. |
+| `mise-a-jour` | Vérifier la version distribuée sur le site officiel et proposer la mise à jour. |
 

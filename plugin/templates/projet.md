@@ -9,6 +9,7 @@
 - **Contraintes et critère de réussite** : à renseigner
 - **Hypothèses et inconnues initiales** : à renseigner
 - **Dossier du projet et date** : à renseigner
+- **Mode de stockage et accès** : dossier local / espace cloud persistant / espace temporaire / sans écriture de fichier ; indiquer l’emplacement réel et les modalités de reprise
 
 ## Documents fournis (`documents/`)
 

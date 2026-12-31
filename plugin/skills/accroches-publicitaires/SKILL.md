@@ -1,6 +1,6 @@
 ---
 name: accroches-publicitaires
-description: "Vibe Planning, étape 10 : définir une Big Idea et trois accroches publicitaires. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
+description: "Vibe Planning, étape 10 : définir une Big Idea et trois accroches publicitaires. À utiliser dans un projet Vibe Planning pour concevoir le concept publicitaire à partir du brief validé."
 ---
 
 # Étape 10 : définir une accroche publicitaire

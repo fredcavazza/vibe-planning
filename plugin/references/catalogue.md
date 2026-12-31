@@ -1,6 +1,6 @@
 # Catalogue des compétences Vibe Planning
 
-Le plugin regroupe **15 compétences** : 10 compétences métier séquentielles et 5 compétences de support. Consulter uniquement la compétence utile à l’étape en cours.
+Le plugin regroupe **15 compétences** : 10 compétences métier séquentielles et 5 compétences de support. Consulter uniquement la compétence correspondant à la demande et à l’étape autorisée ; ne pas invoquer l’ensemble des compétences parce qu’un projet Vibe Planning est en cours.
 
 ## Les 10 compétences métier
 
@@ -23,7 +23,7 @@ Le plugin regroupe **15 compétences** : 10 compétences métier séquentielles 
 - [aide](../skills/aide/SKILL.md) : expliquer la méthode, ses limites et les compétences disponibles.
 - [suivi](../skills/suivi/SKILL.md) : consulter ou mettre à jour `projet.md` (décisions, versions, réserves et dépendances).
 - [reprise](../skills/reprise/SKILL.md) : reprendre un projet, changer de conversation ou entrer directement à une étape.
-- [mise-a-jour](../skills/mise-a-jour/SKILL.md) : vérifier la version du plugin et proposer la mise à jour.
+- [mise-a-jour](../skills/mise-a-jour/SKILL.md) : vérifier la version distribuée sur le site officiel et proposer la mise à jour.
 
 ## Référence transversale
 

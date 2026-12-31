@@ -1,6 +1,6 @@
 ---
 name: evolutions-marche
-description: "Vibe Planning, étape 4 : explorer les évolutions du marché selon ARIS. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
+description: "Vibe Planning, étape 4 : explorer les évolutions du marché selon ARIS. À utiliser dans un projet Vibe Planning pour formuler des scénarios prospectifs à partir du diagnostic."
 ---
 
 # Étape 4 : explorer les évolutions

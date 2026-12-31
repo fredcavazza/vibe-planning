@@ -1,6 +1,6 @@
 ---
 name: sources
-description: "Vibe Planning, étape 1 : collecter et qualifier les sources selon CRAAPO. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
+description: "Vibe Planning, étape 1 : collecter et qualifier les sources selon CRAAPO. À utiliser dans un projet Vibe Planning pour constituer le corpus documentaire après le cadrage."
 ---
 
 # Étape 1 : collecter et qualifier les sources

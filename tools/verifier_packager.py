@@ -131,6 +131,7 @@ def validate(root: Path) -> tuple[str, list[str]]:
     skills = sorted((root / "skills").glob("*/SKILL.md"))
     check(len(skills) == 15, "15 compétences présentes (10 métier + 5 support)")
     names: list[str] = []
+    descriptions: list[str] = []
     for skill_file in skills:
         text = skill_file.read_text(encoding="utf-8")
         parts = text.split("---", 2)
@@ -141,13 +142,20 @@ def validate(root: Path) -> tuple[str, list[str]]:
         check(isinstance(meta["description"], str) and bool(meta["description"].strip()), f"Description renseignée : {meta['name']}")
         check("À utiliser " in meta["description"] and "Vibe Planning" in meta["description"], f"Déclenchement explicite : {meta['name']}")
         check("Vibe marketing" not in text and "Hors conception" not in text, f"Aucune mention interne : {meta['name']}")
+        check("si la demande cite Vibe Planning" not in meta["description"] and "ou si un projet Vibe Planning est en cours" not in meta["description"], f"Déclenchement non générique : {meta['name']}")
         names.append(meta["name"])
+        descriptions.append(meta["description"])
     check(len(names) == len(set(names)), "Unicité des noms de compétences")
+    check(len(descriptions) == len(set(descriptions)), "Unicité des descriptions de compétences")
 
     init_text = (root / "skills/initialisation/SKILL.md").read_text(encoding="utf-8")
     update_text = (root / "skills/mise-a-jour/SKILL.md").read_text(encoding="utf-8")
     check(VERSION_CHECK in init_text, "Contrôle de version appelé à l’initialisation")
     check("Ne lancer aucune commande avant l’accord explicite" in update_text, "Mise à jour soumise à accord")
+    check("https://vibe-planning.fr/" in update_text and "github.com" not in update_text and "raw.githubusercontent.com" not in update_text, "Site officiel comme référence unique de mise à jour")
+    check("Dernière version : X.Y.Z" in update_text and "vibe-planning-X.Y.Z.zip" in update_text and "discordants" in update_text, "Cohérence version distribuée et archive annoncée")
+    check("../../plugin.json" in update_text, "Manifeste portable utilisé pour déterminer la version installée")
+    check("ne bloque jamais le projet" in update_text and "Ne jamais proposer de rétrograder" in update_text, "Contrôle non bloquant et pas de rétrogradation")
 
     rows = json.loads((root / "references/correspondance.json").read_text(encoding="utf-8"))
     check([r["etape"] for r in rows] == list(range(11)), "Correspondance des étapes 0 à 10")
@@ -158,6 +166,10 @@ def validate(root: Path) -> tuple[str, list[str]]:
         check(skill_path.is_file(), f"Skill présent : étape {r['etape']} ({r['skill']})")
         check(template_path.is_file(), f"Gabarit présent : étape {r['etape']} ({r['gabarit']})")
         stext = skill_path.read_text(encoding="utf-8")
+        meta = parse_frontmatter(stext.split("---", 2)[1], r["skill"])
+        check(f"Vibe Planning, étape {r['etape']} :" in meta["description"], f"Étape identifiée dans la description : {r['etape']}")
+        if r["etape"] > 0:
+            check("À utiliser dans un projet Vibe Planning pour " in meta["description"], f"Déclenchement métier limité à Vibe Planning : {r['etape']}")
         headings = re.findall(r"^## (.+)$", stext, re.M)
         check(headings == CONTRACT, f"Contrat 5 blocs : étape {r['etape']}")
         blocks = sections(stext)
@@ -179,6 +191,13 @@ def validate(root: Path) -> tuple[str, list[str]]:
     for doc_name in ["references/execution.md", "skills/suivi/SKILL.md", "templates/projet.md"]:
         text = (root / doc_name).read_text(encoding="utf-8")
         check(all(state in text for state in STATES), f"États d’avancement complets : {doc_name}")
+
+    execution_text = (root / "references/execution.md").read_text(encoding="utf-8")
+    reprise_text = (root / "skills/reprise/SKILL.md").read_text(encoding="utf-8")
+    projet_text = (root / "templates/projet.md").read_text(encoding="utf-8")
+    check(all(term in execution_text for term in ("dossier local", "espace cloud persistant", "espace temporaire", "ZIP de reprise", "écriture a été vérifiée")), "Gestion des trois modes de stockage et reprise")
+    check("Mode de stockage et accès" in projet_text, "Mode de stockage dans le suivi du projet")
+    check("ZIP de reprise" in reprise_text and "dernière copie" in reprise_text, "Reprise à partir des fichiers réellement accessibles")
 
     catalogue = (root / "references/catalogue.md").read_text(encoding="utf-8")
     for name in names:

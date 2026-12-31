@@ -18,7 +18,7 @@ Dans Claude Code (version 2.1.275 ou ultérieure) :
 /plugin install vibe-planning --marketplace fredcavazza/vibe-planning
 ```
 
-Les autres modes d’installation sont décrits dans le [README du plugin](plugin/README.md#installation).
+L’archive de la dernière version distribuée est disponible sur [vibe-planning.fr](https://vibe-planning.fr/). Les autres modes d’installation sont décrits dans le [README du plugin](plugin/README.md#installation).
 
 ## Vérification et packaging du plugin
 

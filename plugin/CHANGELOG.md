@@ -2,6 +2,13 @@
 
 Synthèse des évolutions fonctionnelles du plugin Vibe Planning.
 
+## 0.1.4 — 31 décembre 2026
+
+- Vérification des mises à jour à partir de la version effectivement distribuée sur vibe-planning.fr et de l’archive annoncée, sans dépendance au dépôt de développement.
+- Déclenchement des 15 compétences plus précis : une compétence correspond à l’action demandée ou à la prochaine étape autorisée, avec meilleure distinction des plugins homonymes.
+- Gestion des livrables clarifiée pour les dossiers locaux, espaces cloud persistants et espaces temporaires : contrôle des accès, conservation des fichiers validés et reprise inter-conversations.
+- Documentation, méthode, gabarit de suivi, manifestes et contrôles de packaging alignés.
+
 ## 0.1.3 — 30 décembre 2026
 
 - Compétence de support `mise-a-jour` ajoutée (15 compétences au total) : contrôle de la version à l’initialisation et mise à jour proposée, lancée uniquement après accord.

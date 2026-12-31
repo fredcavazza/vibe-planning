@@ -1,6 +1,6 @@
 ---
 name: analyse-besoins
-description: "Vibe Planning, étape 7 : formaliser les besoins selon Jobs to be done (JTBD). À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
+description: "Vibe Planning, étape 7 : formaliser les besoins selon Jobs to be done (JTBD). À utiliser dans un projet Vibe Planning pour analyser les besoins liés à une opportunité retenue."
 ---
 
 # Étape 7 : formaliser les besoins

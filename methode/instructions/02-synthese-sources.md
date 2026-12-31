@@ -1,6 +1,6 @@
 ---
 name: synthese-sources
-description: "Vibe Planning, étape 2 : synthétiser les sources selon la synthèse pyramidale. À utiliser si la demande cite Vibe Planning ou si un projet Vibe Planning est en cours."
+description: "Vibe Planning, étape 2 : synthétiser les sources selon la synthèse pyramidale. À utiliser dans un projet Vibe Planning pour dégager les enseignements d’un corpus qualifié et validé."
 ---
 
 # Étape 2 : synthétiser
